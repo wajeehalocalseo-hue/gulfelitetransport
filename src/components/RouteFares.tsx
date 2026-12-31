@@ -36,7 +36,7 @@ export default function RouteFares({ page }: { page: PlacePage }) {
               <li key={c.id} className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
                 <h3 className="text-xl font-extrabold text-navy">{c.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-accent">{c.seats}</p>
-                <p className="mt-4 text-sm leading-6 text-muted">{c.vehicles.map((v) => v.name).join(", ")}</p>
+                <p className="mt-4 text-sm leading-6 text-muted">{c.vehicles.map((v) => (c.vehicles.length > 1 && c.id === "van" ? `${v.name} (${v.seats - 1})` : v.name)).join(", ")}</p>
                 <p className="mt-auto pt-5 text-navy">
                   {price ? (
                     <>
