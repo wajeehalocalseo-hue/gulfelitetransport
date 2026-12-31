@@ -1138,7 +1138,41 @@ function routesIndex(): PlacePage {
   };
 }
 
-export const placePages: PlacePage[] = [hubPage(), ...regionPages(), ...cityPages(), ...areaPages(), ...airportPages(), routesIndex(), ...routePages(), ...townRoutePages(), internationalIndex(), ...internationalPages(), ...riyadhPairs.pages, ...umrahPages];
+/**
+ * Search titles and descriptions for the city-to-city route pages (/routes/<from>-to-<to>), written to one pattern so every page
+ * leads with the searched phrase "<From> to <To> Taxi" and the description carries the facts people compare before booking:
+ * road distance, light-traffic time (OpenStreetMap routing, the same figures the page shows), both directions, the vehicle types,
+ * one fare per car and WhatsApp. The page's H1 and body text are not changed. Three wordings rotate so the descriptions differ.
+ */
+const roughTime = (min: number) => {
+  if (min < 55) return `${Math.max(5, Math.round(min / 5) * 5)} minutes`;
+  const h = Math.round((min / 60) * 2) / 2;
+  return `${h} hour${h === 1 ? "" : "s"}`;
+};
+function routeMinutes(p: PlacePage): number | undefined {
+  const id = p.path.split("/").pop() ?? "";
+  const t = (routeTimes as Record<string, { min: number }>)[id];
+  if (t) return t.min;
+  const f = p.facts.find((x) => x.label === "Light-traffic drive")?.value.match(/(\d+)/);
+  return f ? Number(f[1]) : undefined;
+}
+function routeMeta(p: PlacePage, i: number): PlacePage {
+  if (p.kind !== "route" || !p.route || !p.path.startsWith(`${BASE}/routes/`)) return p;
+  const { from, to, km } = p.route;
+  const min = routeMinutes(p);
+  const dist = `about ${Math.round(km)} km${min ? `, around ${roughTime(min)}` : ""}`;
+  const titles = [`${from} to ${to} Taxi: Private Car, Both Ways`, `${from} to ${to} Taxi | Private Car Service`, `${from} to ${to} Taxi: Door-to-Door Private Ride`];
+  const title = titles.map((t, k) => titles[(i + k) % 3]).find((t) => t.length <= 48) ?? `${from} to ${to} Taxi`;
+  const descs = [
+    `${from} to ${to} taxi, ${dist}. Private car both ways: sedan, SUV or van, one fare per car. Send your trip on WhatsApp for a quote.`,
+    `Private ${from} to ${to} taxi: ${dist}, door to door in both directions. Sedan, SUV or family van, fare per car. Book on WhatsApp.`,
+    `Book a ${from} to ${to} taxi on WhatsApp. ${dist[0].toUpperCase()}${dist.slice(1)}, private car both ways, sedan to Coaster, one fare per car.`,
+  ];
+  const description = [descs[i % 3], descs[(i + 1) % 3], descs[(i + 2) % 3], `${from} to ${to} taxi, ${dist}. Private car both ways, one fare per car. Book on WhatsApp.`].find((d) => d.length <= 158) ?? `${from} to ${to} taxi, private car both ways. Book on WhatsApp.`;
+  return { ...p, title, description };
+}
+
+export const placePages: PlacePage[] = [hubPage(), ...regionPages(), ...cityPages(), ...areaPages(), ...airportPages(), routesIndex(), ...routePages(), ...townRoutePages(), internationalIndex(), ...internationalPages(), ...riyadhPairs.pages, ...umrahPages].map(routeMeta);
 
 /** Pairs that the quality gate left out, for the build log. */
 export const droppedPairs = riyadhPairs.dropped;

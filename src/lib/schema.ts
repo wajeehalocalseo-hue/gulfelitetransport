@@ -99,6 +99,7 @@ export function pageGraph(o: PageOpts) {
     about: { "@id": orgId },
     inLanguage: site.language,
   };
+  if (o.type === "AboutPage" || o.type === "ContactPage") page.mainEntity = { "@id": orgId };
   const graph: object[] = [page];
 
   if (o.crumbs?.length) {
@@ -124,7 +125,7 @@ export function pageGraph(o: PageOpts) {
         position: i + 1,
         name: it.name,
         url: abs(it.path),
-        item: { "@id": `${abs(it.path)}#service` },
+        item: { "@id": `${abs(it.path)}${it.path.startsWith("/blog/") ? "#article" : "#service"}` },
       })),
     });
   }
