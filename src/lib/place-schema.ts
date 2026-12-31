@@ -1,5 +1,6 @@
 import type { PlacePage } from "@/content/saudi/types";
 import { pageGraph } from "./schema";
+import { ROUTE_FARES, fareFaqs } from "@/content/saudi/fares";
 
 const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
@@ -16,7 +17,7 @@ const entityNode = (e: PlacePage["entities"][number]) => {
  * WebPage + BreadcrumbList + Service for a Saudi taxi page. The Service names the places it applies to
  * (areaServed, with Arabic names, coordinates and Wikipedia references) so search and AI systems can tie
  * the page to those real-world entities. The WebPage is "about" the organisation and its primary place.
- * It contains no prices, ratings, reviews or availability claims.
+ * It contains no ratings, reviews or availability claims. Route pages add the fare questions (per car, vehicles, payment, changes).
  */
 export function placeGraph(page: PlacePage) {
   const graph = pageGraph({
@@ -42,12 +43,23 @@ export function placeGraph(page: PlacePage) {
     webpage.about = [webpage.about, entityNode(primary)];
   }
   const rich = page.landing?.rich ?? (page.town ? { faq: page.town.faq } : undefined);
-  if (rich) {
+  // Route pages also show the fare questions (components/RouteFares.tsx), so they are part of the FAQPage.
+  const fareQs =
+    page.kind === "route" && page.route
+      ? fareFaqs(page.route.from, page.route.to, Object.keys(ROUTE_FARES[page.path.split("/").pop() ?? ""] ?? {}).length > 0)
+      : [];
+  const existing = nodes.find((n) => n["@type"] === "FAQPage");
+  // The visible FAQ: the rich or town FAQ, otherwise the page's own FAQ sections.
+  const visible = rich?.faq ?? page.sections.flatMap((s) => (s.kind === "faq" ? s.items : []));
+  const faqs = [...visible, ...fareQs];
+  if (existing && fareQs.length) {
+    existing.mainEntity = [...((existing.mainEntity as unknown[]) ?? []), ...fareQs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))];
+  } else if (faqs.length && (rich || page.kind === "route")) {
     nodes.push({
       "@type": "FAQPage",
       "@id": `${nodes[0]["@id"]}-faq`,
       isPartOf: { "@id": nodes[0]["@id"] },
-      mainEntity: rich.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     });
   }
   return graph;

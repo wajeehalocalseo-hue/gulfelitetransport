@@ -10,6 +10,7 @@ import Icon from "./Icon";
 import HeroBooking from "./HeroBooking";
 import QuoteForm from "./QuoteForm";
 import RouteLanding from "./RouteLanding";
+import RouteFares from "./RouteFares";
 import { RichRouteBody, RichRouteHero } from "./RichRoute";
 import { TownBody, TownHero, townChips } from "./RichTown";
 import { RichAbhaBody, RichAbhaHero } from "./RichAbha";
@@ -614,7 +615,7 @@ export default function PlaceView({ page }: { page: PlacePage }) {
       </HeroBooking>
       <nav aria-label="On this page" className="border-b border-navy/10 bg-white">
         <ul className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3">
-          {chips.map((ch) => (
+          {(page.kind === "route" ? [{ href: "#fares", label: "Fares" }, ...chips] : chips).map((ch) => (
             <li key={ch.href} className="shrink-0">
               <a href={ch.href} className="inline-block rounded-full px-4 py-2 text-sm font-semibold text-navy ring-1 ring-navy/15 hover:bg-accent hover:ring-accent">
                 {ch.label}
@@ -629,6 +630,8 @@ export default function PlaceView({ page }: { page: PlacePage }) {
           <div className="mx-auto max-w-2xl px-5 py-8">{quickForm}</div>
         </section>
       )}
+
+      <RouteFares page={page} />
 
       {L.form === "aside" ? (
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.45fr_1fr]">
