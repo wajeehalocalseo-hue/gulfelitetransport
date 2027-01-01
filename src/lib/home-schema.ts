@@ -8,9 +8,9 @@ const orgId = `${site.url}/#organization`;
 const countryId = `${site.url}/#saudi-arabia`;
 const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
-export const homeTitle = "Gulf Elite Transport | Taxi, Cab & Freight in Saudi Arabia";
+export const homeTitle = "Taxi Service in Saudi Arabia | Gulf Elite Transport Group";
 export const homeDescription =
-  "Book taxi and cab rides in Saudi cities, airport transfers and intercity trips, or arrange freight and fleet services. Fare confirmed before you commit.";
+  "Private taxi service across Saudi Arabia: airport transfers, Umrah rides and city-to-city trips by sedan, SUV or van, plus freight services. Book 24/7.";
 
 /**
  * Home page graph: WebPage (with speakable answer block) -> ItemList of services, a taxi Service whose
@@ -52,7 +52,21 @@ export function homeGraph() {
         { "@id": countryId },
         ...regions.map((r) => ({ "@type": "AdministrativeArea", name: r.name, containedInPlace: { "@id": countryId } })),
       ],
-      availableChannel: { "@type": "ServiceChannel", serviceUrl: abs("/#hero-quote"), name: "Online ride request form" },
+      availableChannel: [
+        { "@type": "ServiceChannel", serviceUrl: abs("/#hero-quote"), name: "Online ride request form" },
+        ...(site.whatsapp ? [{ "@type": "ServiceChannel", serviceUrl: `https://wa.me/${site.whatsapp}`, name: "WhatsApp booking" }] : []),
+      ],
+      // Open 24 hours, 7 days a week (confirmed by the owner, site.ts).
+      hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
+      // The owner's own cars shown on the home page (number plates blurred).
+      image: [
+        { file: "hero-car", w: 1600, h: 900, caption: "A white Toyota Camry, a black GMC Yukon and a black Hyundai Staria" },
+        { file: "sedan", w: 900, h: 506, caption: "Toyota Crown sedan" },
+        { file: "suv", w: 900, h: 506, caption: "GMC Yukon SUV" },
+        { file: "family-van", w: 900, h: 506, caption: "Hyundai Staria van" },
+        { file: "group-van", w: 900, h: 506, caption: "Toyota Hiace van" },
+        { file: "minibus", w: 900, h: 506, caption: "Toyota Coaster minibus" },
+      ].map((x) => ({ "@type": "ImageObject", contentUrl: abs(`/images/home/${x.file}.webp`), width: x.w, height: x.h, caption: x.caption })),
     },
     {
       "@type": "FAQPage",

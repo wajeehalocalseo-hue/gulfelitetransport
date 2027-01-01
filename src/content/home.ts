@@ -205,12 +205,11 @@ export const fleet = {
   h2: "Vehicles for every group size",
   text: "Tell us how many passengers and bags you have and we recommend the right vehicle. These are typical capacities; the exact vehicle and its seats and luggage space are confirmed for each booking. If you carry a lot of luggage, choose the next size up.",
   items: [
-    { name: "Sedan", pax: "1-4", bags: "2 large bags", best: "Individuals, couples and small families on city and airport rides." },
-    { name: "SUV", pax: "4-6", bags: "3-4 large bags", best: "Families wanting more space and comfort, including longer trips." },
-    { name: "Family van", pax: "6-8", bags: "5-7 large bags", best: "Extended families and small groups travelling together." },
-    { name: "Group van", pax: "8-12", bags: "8-10 large bags", best: "Larger groups with luggage, airport transfers and intercity trips." },
-    { name: "Minibus", pax: "13-29", bags: "Ample luggage space", best: "Organised groups, events and tours." },
-    { name: "Coach", pax: "30+", bags: "Under-coach storage", best: "Large groups and coordinated corporate or event travel." },
+    { name: "Sedan", pax: "1-4", bags: "2 large bags", best: "Toyota Camry, Toyota Crown, Ford Taurus, Kia Cerato or Lexus for individuals, couples and small families on city and airport rides." },
+    { name: "SUV", pax: "Up to 6", bags: "3-4 large bags", best: "GMC Yukon XL or Toyota Fortuner for families who want more space, including longer trips." },
+    { name: "Family van", pax: "Up to 8", bags: "5-7 large bags", best: "Hyundai Staria for extended families and small groups travelling together." },
+    { name: "Group van", pax: "9-11", bags: "8-10 large bags", best: "Hyundai Starex or Toyota Hiace for larger groups with luggage, airport transfers and intercity trips." },
+    { name: "Minibus", pax: "Up to 17", bags: "Luggage space at the back", best: "Toyota Coaster for organised groups, Umrah groups, events and tours." },
   ],
   note: "Child seats and special assistance can be requested; availability is confirmed per booking.",
 };

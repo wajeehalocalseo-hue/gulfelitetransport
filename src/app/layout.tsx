@@ -32,9 +32,9 @@ export const viewport: Viewport = {
   themeColor: "#0e3b2c",
 };
 
-const defaultTitle = "Gulf Elite Transport | Taxi, Cab & Freight in Saudi Arabia";
+const defaultTitle = "Taxi Service in Saudi Arabia | Gulf Elite Transport Group";
 const defaultDescription =
-  "Book taxi and cab rides in Saudi cities, airport transfers and intercity trips, or arrange freight and fleet services. Fare confirmed before you commit.";
+  "Private taxi service across Saudi Arabia: airport transfers, Umrah rides and city-to-city trips by sedan, SUV or van, plus freight services. Book 24/7.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

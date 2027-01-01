@@ -47,11 +47,11 @@ const textLink = "font-bold text-navy underline decoration-accent decoration-2 u
 
 /** Descriptive alt text for the vehicle photos on the home page. The photos are illustrations of each class. */
 const VEHICLE_ALT: Record<string, string> = {
-  Sedan: "Private sedan for city and airport rides in Riyadh",
-  SUV: "Private SUV for family and long-distance rides in Saudi Arabia",
-  "Family van": "Family van for groups travelling together in Saudi Arabia",
-  "Group van": "Group van for airport transfers and intercity trips in Saudi Arabia",
-  Coach: "Coach for large groups and event travel in Saudi Arabia",
+  Sedan: "Silver Toyota Crown sedan parked at a hotel entrance, one of our cars for city and airport rides",
+  SUV: "Black GMC Yukon SUV, front view, one of our cars for families and long-distance rides",
+  "Family van": "Black Hyundai Staria van, front view, one of our vans for families travelling together",
+  "Group van": "White Toyota Hiace high-roof van on a road with rocky hills behind, one of our vans for groups",
+  Minibus: "White Toyota Coaster minibus at night, front view, our minibus for groups of up to 17",
 };
 const cityName = (id: string) => cities.find((x) => x.id === id)?.name ?? id;
 const cityPath = (id: string) => {
@@ -113,7 +113,7 @@ export default function Home() {
 
       {/* 1. Hero */}
       <section aria-labelledby="hero-title" className="relative overflow-hidden bg-gradient-to-br from-navy via-navy to-navy-2 text-white">
-        <HomePhoto name="hero-car" fill priority alt="Private taxi and chauffeur car in Riyadh at sunset with the city skyline" width={1600} height={900} sizes="100vw" className="object-cover object-[88%_bottom]" />
+        <HomePhoto name="hero-car" fill priority alt="Three of our cars side by side: a white Toyota Camry, a black GMC Yukon and a black Hyundai Staria" width={1600} height={900} sizes="100vw" className="object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 bg-navy/65 lg:bg-gradient-to-b lg:from-navy/85 lg:via-navy/40 lg:to-navy/20" />
         <ul aria-label="What you get" className="relative border-b border-navy/15 bg-accent">
           <li className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-3 text-[11px] font-extrabold uppercase tracking-[0.16em] text-navy">
@@ -222,7 +222,7 @@ export default function Home() {
         <div className={`${wrap} grid items-center gap-14 lg:grid-cols-2`}>
           <div className="relative pb-8 pr-4 lg:pb-10">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-navy-2 shadow-2xl ring-1 ring-accent/30">
-              <HomePhoto name="suv" fill alt="Private SUV for family and long-distance rides in Saudi Arabia" width={900} height={506} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" fallback={<span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-accent"><Icon name="bus" className="h-20 w-20" /></span>} />
+              <HomePhoto name="about" fill alt="White Toyota Fortuner SUV, one of the cars our drivers use, parked by a hotel" width={1040} height={780} sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" fallback={<span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-accent"><Icon name="bus" className="h-20 w-20" /></span>} />
             </div>
             <div className="absolute bottom-0 right-0 flex max-w-[16rem] items-start gap-3 rounded-3xl bg-white p-5 shadow-2xl ring-1 ring-accent/30">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy text-accent"><Icon name="shield" className="h-6 w-6" /></span>
