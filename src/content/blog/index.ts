@@ -9,6 +9,8 @@ import { post as family } from "./posts/family-trips-transport-plan";
 import { post as ramadan } from "./posts/ramadan-travel-rides";
 import { post as freight } from "./posts/freight-riyadh-to-jeddah";
 import { post as olaya } from "./posts/olaya-getting-a-car";
+import { post as meccaTaif } from "./posts/mecca-to-taif-by-taxi";
+import { post as makkahDistances } from "./posts/makkah-road-distances";
 
 /** Every article written in the article format, in the order they were added. Add a new post by importing it here. */
-export const articles: Article[] = [airport, jeddah, umrah, fares, apps, trust, family, ramadan, freight, olaya];
+export const articles: Article[] = [airport, jeddah, umrah, fares, apps, trust, family, ramadan, freight, olaya, meccaTaif, makkahDistances];

@@ -1,4 +1,6 @@
+import Image from "next/image";
 import { whatsappUrl } from "@/lib/site";
+import { CLASS_PHOTO } from "@/content/saudi/fleet";
 import { CHANGE_NOTE, PAYMENT_NOTE, ROUTE_FARES, VEHICLE_CLASSES, fareFaqs } from "@/content/saudi/fares";
 import type { PlacePage } from "@/content/saudi/types";
 import FaqList from "./Faq";
@@ -33,7 +35,11 @@ export default function RouteFares({ page }: { page: PlacePage }) {
             const price = fares[c.id];
             const msg = `Hello, I would like a ${c.name.toLowerCase()} from ${from} to ${to}. Date:  Time:  Passengers:  Bags: `;
             return (
-              <li key={c.id} className="flex flex-col rounded-2xl border border-navy/10 bg-white p-6 shadow-sm">
+              <li key={c.id} className="flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm">
+                <div className="relative aspect-[4/3] bg-navy/5">
+                  <Image src={CLASS_PHOTO[c.id].file} alt={CLASS_PHOTO[c.id].alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-extrabold text-navy">{c.name}</h3>
                 <p className="mt-1 text-sm font-semibold text-accent">{c.seats}</p>
                 <p className="mt-4 text-sm leading-6 text-muted">{c.vehicles.map((v) => (c.vehicles.length > 1 && c.id === "van" ? `${v.name} (${v.seats - 1})` : v.name)).join(", ")}</p>
@@ -54,6 +60,7 @@ export default function RouteFares({ page }: { page: PlacePage }) {
                 >
                   {price ? `Book the ${c.name.toLowerCase()}` : "Ask for the fare"}
                 </a>
+                </div>
               </li>
             );
           })}

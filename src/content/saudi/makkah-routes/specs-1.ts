@@ -134,7 +134,7 @@ export const specs1: TownSpec[] = [
     introHeading: "Up the mountain road to Taif",
     intro: [
       "Taif sits on a plateau in the Hijaz mountains, so the drive from Makkah is a climb, and the air is noticeably cooler when you arrive. A private taxi for this trip is a single-car journey of about 89 km. It suits families taking a break from the heat, groups combining a visit to Makkah with a few days in the hills, and travellers who would rather not drive the mountain road themselves.",
-      "This page covers both directions. For a Taif to Makkah taxi service, send the same details the other way round and we plan the return in the same way. A Makkah to Taif private car and the return can be requested together, and there is no separate page for the reverse journey.",
+      "This page covers both directions. For a Taif to Makkah taxi service, send the same details the other way round and we plan the return in the same way. A Makkah to Taif private car and the return can be requested together, and there is no separate page for the reverse journey. Mecca and Makkah are two spellings of the same city, so a Mecca to Taif taxi is booked here in the same way.",
     ],
     out: {
       heading: "Makkah to Taif",

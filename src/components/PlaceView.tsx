@@ -11,6 +11,7 @@ import HeroBooking from "./HeroBooking";
 import QuoteForm from "./QuoteForm";
 import RouteLanding from "./RouteLanding";
 import RouteVisuals from "./RouteVisuals";
+import RouteFleet from "./RouteFleet";
 import RouteFares from "./RouteFares";
 import { RichRouteBody, RichRouteHero } from "./RichRoute";
 import { TownBody, TownHero, townChips } from "./RichTown";
@@ -635,6 +636,8 @@ export default function PlaceView({ page }: { page: PlacePage }) {
       <RouteFares page={page} />
 
       <RouteVisuals page={page} />
+
+      <RouteFleet page={page} />
 
       {L.form === "aside" ? (
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 lg:grid-cols-[1.45fr_1fr]">

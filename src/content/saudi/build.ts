@@ -1146,6 +1146,11 @@ function routesIndex(): PlacePage {
  */
 const roughTime = (min: number) => {
   if (min < 55) return `${Math.max(5, Math.round(min / 5) * 5)} minutes`;
+  if (min < 150) {
+    const m5 = Math.round(min / 5) * 5;
+    const hh = Math.floor(m5 / 60), mm = m5 % 60;
+    return `${hh} hour${hh > 1 ? "s" : ""}${mm ? ` ${mm} min` : ""}`;
+  }
   const h = Math.round((min / 60) * 2) / 2;
   return `${h} hour${h === 1 ? "" : "s"}`;
 };
@@ -1169,6 +1174,18 @@ function routeMeta(p: PlacePage, i: number): PlacePage {
     `Book a ${from} to ${to} taxi on WhatsApp. ${dist[0].toUpperCase()}${dist.slice(1)}, private car both ways, sedan to Coaster, one fare per car.`,
   ];
   const description = [descs[i % 3], descs[(i + 1) % 3], descs[(i + 2) % 3], `${from} to ${to} taxi, ${dist}. Private car both ways, one fare per car. Book on WhatsApp.`].find((d) => d.length <= 158) ?? `${from} to ${to} taxi, private car both ways. Book on WhatsApp.`;
+  if (from === "Makkah") {
+    // People search both spellings ("mecca to taif"), so the Makkah routes carry "Mecca" in the title and the description.
+    const mt = [`Makkah to ${to} Taxi | Mecca to ${to} Private Car`, `Makkah to ${to} Taxi | Mecca to ${to} Cab`, title].find((t) => t.length <= 60) ?? title;
+    const md = [
+      i % 2 === 0
+        ? `Makkah (Mecca) to ${to} taxi, ${dist}. Private car both ways: sedan, SUV, van or minibus, one fare per car. Send your trip on WhatsApp.`
+        : `Private Makkah to ${to} taxi (Mecca to ${to}): ${dist}, door to door both ways. Sedan, SUV or family van, fare per car. Book on WhatsApp.`,
+      `Makkah (Mecca) to ${to} taxi, ${dist}. Private car both ways: sedan, SUV or van, one fare per car. Book on WhatsApp.`,
+      `Makkah (Mecca) to ${to} taxi, ${dist}. Private car both ways, one fare per car. Book on WhatsApp.`,
+    ].find((d) => d.length <= 158) ?? description;
+    return { ...p, title: mt, description: md };
+  }
   return { ...p, title, description };
 }
 

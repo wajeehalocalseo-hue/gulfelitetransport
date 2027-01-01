@@ -1,6 +1,8 @@
 import type { PlacePage } from "@/content/saudi/types";
 import { pageGraph } from "./schema";
 import { ROUTE_FARES, fareFaqs } from "@/content/saudi/fares";
+import { CLASS_PHOTO, fleetPhotos, showsFleet } from "@/content/saudi/fleet";
+import { abs } from "./site";
 
 const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
 
@@ -37,6 +39,12 @@ export function placeGraph(page: PlacePage) {
   const nodes = graph["@graph"] as Record<string, unknown>[];
   const service = nodes.find((n) => n["@type"] === "Service");
   if (service) service.areaServed = page.entities.map(entityNode);
+  if (service && page.kind === "route" && page.route) {
+    // The vehicle photos shown on the page: the fares cards on every route page, and the car gallery on the Makkah routes.
+    const photos = [...Object.values(CLASS_PHOTO), ...(showsFleet(page) ? fleetPhotos(page) : [])];
+    service.image = photos.map((ph) => ({ "@type": "ImageObject", contentUrl: abs(ph.file), width: ph.width, height: ph.height, caption: ph.alt }));
+    if (page.route.from === "Makkah") service.alternateName = `Mecca to ${page.route.to} taxi`;
+  }
   const webpage = nodes[0];
   const primary = page.entities[0];
   if (webpage && primary && page.kind !== "hub") {
