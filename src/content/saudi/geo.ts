@@ -150,7 +150,7 @@ export const regionExtras: Record<string, RegionExtra> = {
     ar: "منطقة القصيم",
     wiki: "Al-Qassim Province",
     gettingIn:
-      "Qassim Regional Airport (ELQ) lies between Buraydah and Unaizah. A main highway links Buraydah with Riyadh to the south and with Hail to the north, and the cities of the region are connected by short roads.",
+      "Prince Naif bin Abdulaziz International Airport (ELQ), known as Qassim Airport, lies between Buraydah and Unaizah. A main highway links Buraydah with Riyadh to the south and with Hail to the north, and the cities of the region are connected by short roads.",
     scenarios: [
       { title: "Airport rides", text: "ELQ to Buraydah or Unaizah." },
       { title: "Riyadh runs", text: "Buraydah to Riyadh and back." },
@@ -162,7 +162,7 @@ export const regionExtras: Record<string, RegionExtra> = {
     ],
     neighbours: ["riyadh-region", "hail-region", "madinah-region", "eastern-province"],
     faqs: [
-      { q: "Which airport serves Buraydah?", a: "Qassim Regional Airport (ELQ), which lies between Buraydah and Unaizah." },
+      { q: "Which airport serves Buraydah?", a: "Prince Naif bin Abdulaziz International Airport (ELQ), known as Qassim Airport, which lies between Buraydah and Unaizah." },
       { q: "Can I book a ride from Buraydah to Riyadh?", a: "Yes. The vehicle, route and fare are confirmed for each request." },
     ],
   },
@@ -170,7 +170,7 @@ export const regionExtras: Record<string, RegionExtra> = {
     ar: "منطقة تبوك",
     wiki: "Tabuk Province",
     gettingIn:
-      "Tabuk Regional Airport (TUU) serves Tabuk. Long desert highways connect Tabuk with the Red Sea coast, the Jordanian border and Madinah Region, and towns in the region are far apart.",
+      "Prince Sultan bin Abdulaziz Airport (TUU), known as Tabuk Airport, serves the city. Long desert highways connect Tabuk with the Red Sea coast, the Jordanian border and Madinah Region, and towns in the region are far apart.",
     scenarios: [
       { title: "Airport rides", text: "TUU to Tabuk city." },
       { title: "Long regional runs", text: "Tabuk to coastal towns and development areas." },
@@ -183,14 +183,14 @@ export const regionExtras: Record<string, RegionExtra> = {
     neighbours: ["madinah-region", "hail-region", "al-jawf-region"],
     faqs: [
       { q: "Can I get a ride to the Red Sea coast from Tabuk?", a: "Long regional rides can be requested. Distances are large, so the vehicle, route and timing are confirmed for each request." },
-      { q: "Which airport serves Tabuk?", a: "Tabuk Regional Airport (TUU), which serves the city and the region." },
+      { q: "Which airport serves Tabuk?", a: "Prince Sultan bin Abdulaziz Airport (TUU), known as Tabuk Airport, which serves the city and the region." },
     ],
   },
   "hail-region": {
     ar: "منطقة حائل",
     wiki: "Ha'il Province",
     gettingIn:
-      "Hail Regional Airport (HAS) is close to the city. Highways lead south to Buraydah and Riyadh, and a road runs north-west across the desert toward Jubbah and its rock art.",
+      "Hail International Airport (HAS) is close to the city. Highways lead south to Buraydah and Riyadh, and a road runs north-west across the desert toward Jubbah and its rock art.",
     scenarios: [
       { title: "Airport rides", text: "HAS to Hail city." },
       { title: "Desert and rock-art visits", text: "Day trips toward Jubbah and the mountains." },
@@ -202,7 +202,7 @@ export const regionExtras: Record<string, RegionExtra> = {
     ],
     neighbours: ["qassim-region", "tabuk-region", "al-jawf-region", "northern-borders-region"],
     faqs: [
-      { q: "Which airport serves Hail?", a: "Hail Regional Airport (HAS), close to the city." },
+      { q: "Which airport serves Hail?", a: "Hail International Airport (HAS), close to the city." },
       { q: "Can you take me to the Jubbah rock-art area?", a: "Rides to sites outside the city can be requested. Distances and road conditions are checked, and the plan is confirmed with you." },
     ],
   },

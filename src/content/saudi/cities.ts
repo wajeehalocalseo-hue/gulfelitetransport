@@ -369,7 +369,7 @@ export const cities: City[] = [
     places: [
       { name: "Tabuk Castle", note: "Historic Ottoman-era fort in the city" },
       { name: "Hejaz Railway station (Tabuk)", note: "Restored historic station" },
-      { name: "Tabuk Regional Airport", note: "Domestic and some regional flights" },
+      { name: "Prince Sultan bin Abdulaziz Airport (Tabuk)", note: "Domestic and some regional flights" },
       { name: "Wadi Disah", note: "Sandstone canyon in the region" },
     ],
     airport: "tabuk-regional-airport",
@@ -391,7 +391,7 @@ export const cities: City[] = [
       "The regional airport lies between Buraydah and the neighbouring city of Unaizah. Most rides are either within Buraydah, to and from the airport, or on the highway to Riyadh and Hail, so the airport location is worth mentioning when you book.",
     places: [
       { name: "Buraydah Dates Market", note: "One of the largest date markets" },
-      { name: "Qassim Regional Airport", note: "Serves Buraydah and Unaizah" },
+      { name: "Prince Naif bin Abdulaziz Airport (Qassim)", note: "Serves Buraydah and Unaizah" },
       { name: "Qassim University", note: "Large university campus" },
       { name: "Buraydah city centre", note: "Main shopping and government area" },
     ],
@@ -414,7 +414,7 @@ export const cities: City[] = [
       "Long highways link Hail with Buraydah and Riyadh, and the road to the rock-art area at Jubbah heads north-west across desert. Hail's regional airport is close to the city, so airport rides are short and long trips are planned in advance.",
     places: [
       { name: "Aja and Salma mountains", note: "Granite ranges around the city" },
-      { name: "Hail Regional Airport", note: "Close to the city" },
+      { name: "Hail International Airport", note: "Close to the city" },
       { name: "Jubbah rock art", note: "UNESCO site north-west of the city" },
       { name: "Hail city centre", note: "Main markets and administration" },
     ],

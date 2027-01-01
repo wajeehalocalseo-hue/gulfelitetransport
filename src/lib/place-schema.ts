@@ -8,9 +8,12 @@ const wikiUrl = (title: string) => `https://en.wikipedia.org/wiki/${encodeURICom
 
 const entityNode = (e: PlacePage["entities"][number]) => {
   const base: Record<string, unknown> = { "@type": e.type, name: e.name };
-  if (e.ar) base.alternateName = e.ar;
-  if (e.wiki) base.sameAs = wikiUrl(e.wiki);
+  const alt = [...(e.ar ? [e.ar] : []), ...(e.alt ?? []).filter((x) => x !== e.ar)];
+  if (alt.length) base.alternateName = alt.length === 1 ? alt[0] : alt;
+  const same = [...(e.wiki ? [wikiUrl(e.wiki)] : []), ...(e.wikidata ? [`https://www.wikidata.org/wiki/${e.wikidata}`] : [])];
+  if (same.length) base.sameAs = same.length === 1 ? same[0] : same;
   if (e.iata) base.iataCode = e.iata;
+  if (e.icao) base.identifier = { "@type": "PropertyValue", propertyID: "ICAO", value: e.icao };
   if (e.lat !== undefined && e.lng !== undefined) base.geo = { "@type": "GeoCoordinates", latitude: e.lat, longitude: e.lng };
   return base;
 };
@@ -45,6 +48,10 @@ export function placeGraph(page: PlacePage) {
     service.image = photos.map((ph) => ({ "@type": "ImageObject", contentUrl: abs(ph.file), width: ph.width, height: ph.height, caption: ph.alt }));
     if (page.route.from === "Makkah") service.alternateName = `Mecca to ${page.route.to} taxi`;
   }
+  if (service && page.kind === "airport") {
+    service.image = fleetPhotos(page).map((ph) => ({ "@type": "ImageObject", contentUrl: abs(ph.file), width: ph.width, height: ph.height, caption: ph.alt }));
+    service.serviceType = "Airport taxi and transfer service";
+  }
   const webpage = nodes[0];
   const primary = page.entities[0];
   if (webpage && primary && page.kind !== "hub") {
@@ -62,7 +69,7 @@ export function placeGraph(page: PlacePage) {
   const faqs = [...visible, ...fareQs];
   if (existing && fareQs.length) {
     existing.mainEntity = [...((existing.mainEntity as unknown[]) ?? []), ...fareQs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))];
-  } else if (faqs.length && (rich || page.kind === "route")) {
+  } else if (faqs.length && (rich || page.kind === "route" || page.kind === "airport")) {
     nodes.push({
       "@type": "FAQPage",
       "@id": `${nodes[0]["@id"]}-faq`,

@@ -115,12 +115,12 @@ export const airports: Airport[] = [
   },
   {
     id: "tabuk-regional-airport",
-    name: "Tabuk Regional Airport",
+    name: "Prince Sultan bin Abdulaziz Airport",
     code: "TUU",
     city: "tabuk",
     tagline: "The main airport of the north-western Tabuk Region.",
     about:
-      "Tabuk Regional Airport is the entry point for the north-west and is used by visitors and workers heading to the Red Sea coast and the new development areas. From the airport most rides go into Tabuk or onward on long desert roads.",
+      "Prince Sultan bin Abdulaziz Airport, Tabuk Airport, is the entry point for the north-west and is used by visitors and workers heading to the Red Sea coast and the new development areas. From the airport most rides go into Tabuk or onward on long desert roads.",
     tips: [
       "Tell us your final destination early, as regional distances are large.",
       "Long desert journeys are planned in advance rather than assumed.",
@@ -128,7 +128,7 @@ export const airports: Airport[] = [
   },
   {
     id: "prince-naif-bin-abdulaziz-international-airport",
-    name: "Qassim Regional Airport",
+    name: "Prince Naif bin Abdulaziz International Airport",
     code: "ELQ",
     city: "buraydah",
     tagline: "The airport serving Buraydah, Unaizah and the rest of Qassim.",
@@ -141,7 +141,7 @@ export const airports: Airport[] = [
   },
   {
     id: "hail-regional-airport",
-    name: "Hail Regional Airport",
+    name: "Hail International Airport",
     code: "HAS",
     city: "hail",
     tagline: "The airport of Hail, close to the city.",
@@ -154,7 +154,7 @@ export const airports: Airport[] = [
   },
   {
     id: "king-abdullah-bin-abdulaziz-airport",
-    name: "King Abdullah bin Abdulaziz Airport",
+    name: "King Abdullah bin Abdulaziz International Airport",
     code: "GIZ",
     city: "jazan",
     tagline: "The airport of Jazan on the south-western Red Sea coast.",
@@ -167,7 +167,7 @@ export const airports: Airport[] = [
   },
   {
     id: "najran-airport",
-    name: "Najran Airport",
+    name: "Najran Regional Airport",
     code: "EAM",
     city: "najran",
     tagline: "The domestic airport of Najran in the south.",

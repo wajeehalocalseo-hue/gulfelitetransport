@@ -124,7 +124,7 @@ export type PlacePage = {
   sections: Section[];
   layout: PlaceLayout;
   /** Entities for schema.org. */
-  entities: { type: "Country" | "AdministrativeArea" | "City" | "Place" | "Airport"; name: string; wiki?: string; iata?: string; ar?: string; lat?: number; lng?: number }[];
+  entities: { type: "Country" | "AdministrativeArea" | "City" | "Place" | "Airport"; name: string; wiki?: string; iata?: string; ar?: string; lat?: number; lng?: number; /** Airports: ICAO code, Wikidata id and other names. */ icao?: string; wikidata?: string; alt?: string[] }[];
   route?: { from: string; to: string; km: number };
   /** Two points inside one city, used for the schematic hero and structured data. */
   pair?: { a: { name: string; lat: number; lng: number }; b: { name: string; lat: number; lng: number }; km: number; type: "airport" | "hub" | "district" };

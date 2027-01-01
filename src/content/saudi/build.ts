@@ -34,6 +34,7 @@ import { makkahSpecs } from "./makkah-routes/specs";
 import { madinahSpecs } from "./madinah-routes/specs";
 import { RIYADH_ORIGIN, type Origin, type TownSpec } from "./town-routes/factory";
 import { airportRuhRich } from "./district-rich/airport-ruh";
+import { airportRichPage, AIRPORT_RICH } from "./airport-rich";
 import journeysJson from "./riyadh-journeys.json";
 import { intlRoutes } from "./international";
 import { riyadhMain, riyadhSections } from "./riyadh-main";
@@ -556,6 +557,9 @@ function areaPages(): PlacePage[] {
   });
 }
 
+/** Entity data for Riyadh's airport (its page content lives in district-rich/airport-ruh.ts). Source: Wikidata Q47157. */
+const AIRPORT_RICH_RUH = { icao: "OERK", ar: "مطار الملك خالد الدولي", wiki: "King Khalid International Airport", wikidata: "Q47157", lat: 24.9576, lng: 46.6988, altNames: ["Riyadh Airport", "King Khaled International Airport", "مطار الملك خالد الدولي"] };
+
 function airportPages(): PlacePage[] {
   return airports.map((a, i) => {
     const c = need(cityById.get(a.city), a.city);
@@ -587,19 +591,23 @@ function airportPages(): PlacePage[] {
           notAssumed,
         })
       : undefined;
+    // Every other airport: the hand-written page in airport-rich.ts.
+    const apRich = ruh ? undefined : airportRichPage(a.id, a.name, { bookingSteps: bookingSteps(`(the terminal at ${a.code}, if you know it)`), notAssumed });
+    const rich = ruhRich ?? apRich;
+    const ent = AIRPORT_RICH[a.id] ?? AIRPORT_RICH_RUH;
     return {
       kind: "airport" as const,
       path,
-      simple: ruh ? true : undefined,
-      whatsappMessage: ruhRich?.whatsappMessage,
+      simple: rich ? true : undefined,
+      whatsappMessage: rich?.whatsappMessage,
       name: a.name,
-      title: ruhRich?.title ?? `Taxi & Cab Transfers at ${a.name} (${a.code})`,
-      description: ruhRich?.description ?? (ruh
+      title: rich?.title ?? `Taxi & Cab Transfers at ${a.name} (${a.code})`,
+      description: rich?.description ?? (ruh
         ? `Pre-book a private King Khalid International Airport (RUH) transfer to Olaya (about ${fmtKm(toRuh("olaya").km)} km), KAFD or Diriyah. Fare confirmed before you commit.`
         : `Request a taxi or cab transfer at ${a.name} (${a.code}) for ${served.map((x) => x.name).slice(0, 3).join(", ")}. Fares and availability confirmed for each request.`),
-      h1: ruhRich?.h1 ?? `Taxi & Cab Transfers at ${a.name} (${a.code})`,
-      lead: ruhRich?.lead ?? a.tagline,
-      directAnswer: ruhRich?.directAnswer ?? (ruh
+      h1: rich?.h1 ?? `Taxi & Cab Transfers at ${a.name} (${a.code})`,
+      lead: rich?.lead ?? a.tagline,
+      directAnswer: rich?.directAnswer ?? (ruh
         ? `Gulf Elite Transport takes bookings for private King Khalid International Airport (RUH) transfers, in both directions. The airport is in the north of Riyadh, about ${fmtKm(toRuh("olaya").km)} km by road from Olaya and about ${fmtKm(toRuh("king-abdullah-financial-district").km)} km from KAFD. Send your flight number, terminal, destination and the number of passengers and bags, and we confirm the vehicle, driver and fare before you commit. Fares are not published, because each transfer is quoted for your request.`
         : `Gulf Elite Transport arranges taxi and cab transfers to and from ${a.name} (${a.code}). Send your flight details, the terminal if you know it, your destination and the number of passengers and bags, and we confirm the vehicle, driver and fare for your request before you commit.`),
       crumbs: [
@@ -608,13 +616,13 @@ function airportPages(): PlacePage[] {
         { name: region.name, path: `${BASE}/${region.id}` },
         { name: a.name, path },
       ],
-      facts: ruhRich?.facts ?? [
+      facts: rich?.facts ?? [
         { label: "IATA code", value: a.code },
         { label: "City", value: c.name },
         { label: "Region", value: region.name },
         { label: "Serves", value: served.map((x) => x.name).slice(0, 3).join(", ") },
       ],
-      sections: ruhRich?.sections ?? [
+      sections: rich?.sections ?? [
         { id: "about", h2: `About ${a.name}`, kind: "text", paragraphs: [a.about] },
         ...(ruh
           ? [{ id: "journeys", h2: "Popular transfers from King Khalid International Airport", kind: "table" as const, intro: "Driving distance and time from the airport to the places people ask about most. Each row opens the full ride page, which covers both directions.", head: ["Route", "Approx. distance", "Typical driving time"], rows: ruhRows, note: "Estimates for light traffic from OpenStreetMap routing, reviewed November 2026. Peak hours add time." }]
@@ -635,7 +643,7 @@ function airportPages(): PlacePage[] {
         },
       ],
       layout: layoutFor("airport", i),
-      entities: [{ type: "Airport", name: a.name, iata: a.code }, cityEntity(c), country],
+      entities: [{ type: "Airport", name: a.name, iata: a.code, ...(ent ? { icao: ent.icao, ar: ent.ar, wiki: ent.wiki, wikidata: ent.wikidata, lat: ent.lat, lng: ent.lng, alt: ent.altNames } : {}) }, cityEntity(c), country],
       children: [],
       prefill: { pickup: a.name },
     };

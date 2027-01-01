@@ -1,0 +1,300 @@
+{
+ "JED": {
+  "jeddah": {
+   "km": 26,
+   "min": 27
+  },
+  "balad": {
+   "km": 25,
+   "min": 27
+  },
+  "obhur": {
+   "km": 23,
+   "min": 26
+  },
+  "haram": {
+   "km": 98,
+   "min": 75
+  },
+  "taif": {
+   "km": 181,
+   "min": 137
+  },
+  "kaec": {
+   "km": 116,
+   "min": 86
+  },
+  "nabawi": {
+   "km": 400,
+   "min": 273
+  }
+ },
+ "MED": {
+  "nabawi": {
+   "km": 20,
+   "min": 32
+  },
+  "quba": {
+   "km": 26,
+   "min": 32
+  },
+  "uhud": {
+   "km": 16,
+   "min": 27
+  },
+  "yanbu": {
+   "km": 257,
+   "min": 192
+  },
+  "khaybar": {
+   "km": 187,
+   "min": 143
+  },
+  "alulaOld": {
+   "km": 353,
+   "min": 324
+  },
+  "haram": {
+   "km": 458,
+   "min": 318
+  },
+  "jeddah": {
+   "km": 429,
+   "min": 304
+  }
+ },
+ "DMM": {
+  "dammam": {
+   "km": 37,
+   "min": 27
+  },
+  "khobar": {
+   "km": 57,
+   "min": 42
+  },
+  "dhahran": {
+   "km": 47,
+   "min": 41
+  },
+  "qatif": {
+   "km": 35,
+   "min": 33
+  },
+  "jubail": {
+   "km": 81,
+   "min": 62
+  },
+  "causeway": {
+   "km": 101,
+   "min": 74
+  },
+  "hofuf": {
+   "km": 170,
+   "min": 119
+  },
+  "riyadh": {
+   "km": 398,
+   "min": 227
+  }
+ },
+ "TIF": {
+  "taif": {
+   "km": 30,
+   "min": 24
+  },
+  "hada": {
+   "km": 44,
+   "min": 35
+  },
+  "haram": {
+   "km": 113,
+   "min": 83
+  },
+  "jeddah": {
+   "km": 190,
+   "min": 132
+  },
+  "bahah": {
+   "km": 247,
+   "min": 169
+  }
+ },
+ "YNB": {
+  "yanbu": {
+   "km": 17,
+   "min": 20
+  },
+  "nabawi": {
+   "km": 252,
+   "min": 193
+  },
+  "kaec": {
+   "km": 254,
+   "min": 182
+  },
+  "jeddah": {
+   "km": 354,
+   "min": 247
+  },
+  "alulaOld": {
+   "km": 375,
+   "min": 353
+  }
+ },
+ "ULH": {
+  "alulaOld": {
+   "km": 33,
+   "min": 33
+  },
+  "hegra": {
+   "km": 53,
+   "min": 62
+  },
+  "khaybar": {
+   "km": 182,
+   "min": 187
+  },
+  "nabawi": {
+   "km": 321,
+   "min": 295
+  },
+  "tabuk": {
+   "km": 461,
+   "min": 363
+  }
+ },
+ "AHB": {
+  "abha": {
+   "km": 21,
+   "min": 20
+  },
+  "khamis": {
+   "km": 20,
+   "min": 21
+  },
+  "rijal": {
+   "km": 72,
+   "min": 65
+  },
+  "namas": {
+   "km": 162,
+   "min": 121
+  },
+  "jazan": {
+   "km": 216,
+   "min": 157
+  },
+  "najran": {
+   "km": 237,
+   "min": 180
+  }
+ },
+ "TUU": {
+  "tabuk": {
+   "km": 8,
+   "min": 13
+  },
+  "duba": {
+   "km": 201,
+   "min": 149
+  },
+  "haql": {
+   "km": 232,
+   "min": 199
+  },
+  "alulaOld": {
+   "km": 446,
+   "min": 348
+  }
+ },
+ "ELQ": {
+  "buraydah": {
+   "km": 30,
+   "min": 25
+  },
+  "unaizah": {
+   "km": 48,
+   "min": 38
+  },
+  "rass": {
+   "km": 78,
+   "min": 61
+  },
+  "hail": {
+   "km": 281,
+   "min": 168
+  },
+  "riyadh": {
+   "km": 376,
+   "min": 219
+  }
+ },
+ "HAS": {
+  "hail": {
+   "km": 10,
+   "min": 17
+  },
+  "jubbah": {
+   "km": 131,
+   "min": 101
+  },
+  "buraydah": {
+   "km": 268,
+   "min": 166
+  }
+ },
+ "GIZ": {
+  "jazan": {
+   "km": 4,
+   "min": 5
+  },
+  "sabya": {
+   "km": 37,
+   "min": 29
+  },
+  "abuarish": {
+   "km": 32,
+   "min": 24
+  },
+  "abha": {
+   "km": 200,
+   "min": 143
+  }
+ },
+ "EAM": {
+  "najran": {
+   "km": 37,
+   "min": 33
+  },
+  "sharurah": {
+   "km": 325,
+   "min": 235
+  },
+  "abha": {
+   "km": 278,
+   "min": 210
+  },
+  "khamis": {
+   "km": 260,
+   "min": 197
+  }
+ },
+ "HOF": {
+  "hofuf": {
+   "km": 15,
+   "min": 15
+  },
+  "dammam": {
+   "km": 166,
+   "min": 114
+  },
+  "khobar": {
+   "km": 169,
+   "min": 116
+  },
+  "riyadh": {
+   "km": 322,
+   "min": 219
+  }
+ }
+}
