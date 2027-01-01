@@ -25,9 +25,9 @@ export const site = {
   language: "en",
 
   // --- Contact (REQUIRED before launch) ---
-  phone: "", // e.g. "+971 50 000 0000"
+  phone: "+966 57 985 8464", // owner confirmed 2027-01-01 (same as WhatsApp)
   whatsapp: "966579858464", // digits only with country code, e.g. "971500000000"
-  email: "", // e.g. "info@yourdomain.com"
+  email: "gulfelitetransportgroup@gmail.com", // owner confirmed 2027-01-01
   address: "", // full verified street address, if you want it shown
   country: "Saudi Arabia", // business country
   hours: "Open 24 hours, 7 days a week", // confirmed by the owner
@@ -45,7 +45,7 @@ export const site = {
     passengersServed: "10,000+", // owner-provided figure
     drivers: "60+", // owner-provided figure
     googleRating: "", // e.g. "4.8" (your real Google Business Profile rating)
-    googleReviews: "400+", // owner-provided figure
+    googleReviews: "", // owner confirmed on 2027-01-01 there are no reviews yet; fill in only with the real count
     googleReviewsUrl: "", // the link to your Google reviews
   },
 };
