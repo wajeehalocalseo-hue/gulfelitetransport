@@ -61,11 +61,11 @@ export function homeGraph() {
       // The owner's own cars shown on the home page (number plates blurred).
       image: [
         { file: "hero-car", w: 1600, h: 900, caption: "A white Toyota Camry, a black GMC Yukon and a black Hyundai Staria" },
-        { file: "sedan", w: 900, h: 506, caption: "Toyota Crown sedan" },
-        { file: "suv", w: 900, h: 506, caption: "GMC Yukon SUV" },
-        { file: "family-van", w: 900, h: 506, caption: "Hyundai Staria van" },
-        { file: "group-van", w: 900, h: 506, caption: "Toyota Hiace van" },
-        { file: "minibus", w: 900, h: 506, caption: "Toyota Coaster minibus" },
+        { file: "sedan", w: 900, h: 675, caption: "Toyota Camry sedan" },
+        { file: "suv", w: 900, h: 675, caption: "GMC Yukon SUV" },
+        { file: "family-van", w: 900, h: 675, caption: "Hyundai Staria van" },
+        { file: "group-van", w: 900, h: 675, caption: "Toyota Hiace van" },
+        { file: "minibus", w: 900, h: 675, caption: "Toyota Coaster minibus" },
       ].map((x) => ({ "@type": "ImageObject", contentUrl: abs(`/images/home/${x.file}.webp`), width: x.w, height: x.h, caption: x.caption })),
     },
     {

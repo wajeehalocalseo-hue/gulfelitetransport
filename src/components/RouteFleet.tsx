@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FullPhoto from "./FullPhoto";
 import { fleetPhotos, showsFleet } from "@/content/saudi/fleet";
 import type { PlacePage } from "@/content/saudi/types";
 
@@ -29,8 +29,8 @@ export default function RouteFleet({ page }: { page: PlacePage }) {
           {photos.map((ph) => (
             <li key={ph.file}>
               <figure className="overflow-hidden rounded-2xl border border-black/5 bg-surface">
-                <div className="relative aspect-[4/5]">
-                  <Image src={ph.file} alt={ph.alt} fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover" />
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <FullPhoto src={ph.file} alt={ph.alt} sizes="(min-width: 1024px) 25vw, 50vw" />
                 </div>
                 <figcaption className="px-4 py-3 text-sm font-semibold text-navy">{ph.caption}</figcaption>
               </figure>

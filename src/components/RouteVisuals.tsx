@@ -16,7 +16,7 @@ export default function RouteVisuals({ page }: { page: PlacePage }) {
   const { from, to, km } = page.route;
   const folder = page.path.split("/").pop() ?? "";
   const origin = from.toLowerCase().replace(/[^a-z]+/g, "-");
-  const dist = `about ${Math.round(km)} km`;
+  const dist = `about ${Math.round(km).toLocaleString("en-US")} km`;
   return (
     <section aria-labelledby="route-map-title" className="bg-surface py-14">
       <div className="mx-auto max-w-6xl px-5">

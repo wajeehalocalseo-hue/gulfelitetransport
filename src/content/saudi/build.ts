@@ -37,6 +37,7 @@ import { airportRuhRich } from "./district-rich/airport-ruh";
 import { airportRichPage, AIRPORT_RICH } from "./airport-rich";
 import journeysJson from "./riyadh-journeys.json";
 import { intlRoutes } from "./international";
+import { DUBAI_DESTS, DUBAI_HUB, dubaiHubPage, dubaiRoutePage } from "./dubai-routes";
 import { riyadhMain, riyadhSections } from "./riyadh-main";
 import { cities } from "./cities";
 import { cityGeo, regionExtras } from "./geo";
@@ -1030,6 +1031,7 @@ function internationalPages(): PlacePage[] {
           { name: "Taxi & Cab Service in Riyadh", href: cityPath(riyadh), note: "City page" },
           { name: "All international routes", href: INTL_PATH, note: `${intlRoutes.length} routes` },
           { name: "Riyadh intercity routes", href: `${BASE}/routes`, note: "Within Saudi Arabia" },
+          ...(r.country === "United Arab Emirates" ? [{ name: r.id === "riyadh-to-dubai" ? "Dubai to Riyadh taxi" : "Dubai to Saudi Arabia taxi", href: r.id === "riyadh-to-dubai" ? `${INTL_PATH}/dubai-to-riyadh` : DUBAI_HUB, note: "Rides that start in Dubai" }] : []),
           ...others.map((x) => ({ name: `Riyadh to ${x.name}`, href: `${INTL_PATH}/${x.id}`, note: `about ${x.km} km` })),
         ] },
         {
@@ -1078,6 +1080,7 @@ function internationalIndex(): PlacePage {
     ],
     sections: [
       { id: "routes", h2: "All international routes", kind: "links", items: intlRoutes.map((r) => ({ name: `Riyadh to ${r.name}`, href: `${INTL_PATH}/${r.id}`, note: `${r.country}, about ${r.km} km` })) },
+      { id: "dubai", h2: "Taxi routes from Dubai to Saudi Arabia", kind: "links", intro: `Private rides from Dubai to ${DUBAI_DESTS.length} places in Saudi Arabia, all through the Ghuwaifat and Al Batha border.`, items: [{ name: "Dubai to Saudi Arabia taxi", href: DUBAI_HUB, note: `All ${DUBAI_DESTS.length} routes` }, ...["dammam", "riyadh", "makkah", "madinah", "jeddah", "al-ahsa"].map((id) => DUBAI_DESTS.find((d) => d.id === id)!).map((d) => ({ name: `Dubai to ${d.name} taxi`, href: `${INTL_PATH}/dubai-to-${d.slug}`, note: d.region }))] },
       {
         id: "documents",
         h2: "Before you travel",
@@ -1092,7 +1095,7 @@ function internationalIndex(): PlacePage {
     ],
     layout: { hero: "ledger", body: "tiles", form: "aside" },
     entities: [country],
-    children: intlRoutes.map((r) => ({ name: `Riyadh to ${r.name}`, path: `${INTL_PATH}/${r.id}` })),
+    children: [...intlRoutes.map((r) => ({ name: `Riyadh to ${r.name}`, path: `${INTL_PATH}/${r.id}` })), { name: "Dubai to Saudi Arabia", path: DUBAI_HUB }],
   };
 }
 
@@ -1197,7 +1200,7 @@ function routeMeta(p: PlacePage, i: number): PlacePage {
   return { ...p, title, description };
 }
 
-export const placePages: PlacePage[] = [hubPage(), ...regionPages(), ...cityPages(), ...areaPages(), ...airportPages(), routesIndex(), ...routePages(), ...townRoutePages(), internationalIndex(), ...internationalPages(), ...riyadhPairs.pages, ...umrahPages].map(routeMeta);
+export const placePages: PlacePage[] = [hubPage(), ...regionPages(), ...cityPages(), ...areaPages(), ...airportPages(), routesIndex(), ...routePages(), ...townRoutePages(), internationalIndex(), ...internationalPages(), dubaiHubPage({ bookingSteps: bookingSteps("in Dubai"), notAssumed }), ...DUBAI_DESTS.map((d, i) => dubaiRoutePage(d, i, { bookingSteps: bookingSteps("in Dubai"), notAssumed })), ...riyadhPairs.pages, ...umrahPages].map(routeMeta);
 
 /** Pairs that the quality gate left out, for the build log. */
 export const droppedPairs = riyadhPairs.dropped;

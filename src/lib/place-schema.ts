@@ -47,6 +47,10 @@ export function placeGraph(page: PlacePage) {
     const photos = [...Object.values(CLASS_PHOTO), ...(showsFleet(page) ? fleetPhotos(page) : [])];
     service.image = photos.map((ph) => ({ "@type": "ImageObject", contentUrl: abs(ph.file), width: ph.width, height: ph.height, caption: ph.alt }));
     if (page.route.from === "Makkah") service.alternateName = `Mecca to ${page.route.to} taxi`;
+    if (page.route.from === "Dubai") {
+      service.serviceType = "Cross-border taxi service";
+      service.alternateName = [`Dubai to ${page.route.to} cab`, `Taxi from Dubai to ${page.route.to}`, `UAE to ${page.route.to} taxi`];
+    }
   }
   if (service && page.kind === "airport") {
     service.image = fleetPhotos(page).map((ph) => ({ "@type": "ImageObject", contentUrl: abs(ph.file), width: ph.width, height: ph.height, caption: ph.alt }));
@@ -69,7 +73,7 @@ export function placeGraph(page: PlacePage) {
   const faqs = [...visible, ...fareQs];
   if (existing && fareQs.length) {
     existing.mainEntity = [...((existing.mainEntity as unknown[]) ?? []), ...fareQs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } }))];
-  } else if (faqs.length && (rich || page.kind === "route" || page.kind === "airport")) {
+  } else if (faqs.length && (rich || page.kind === "route" || page.kind === "airport" || page.path.endsWith("/international/dubai-to-saudi-arabia"))) {
     nodes.push({
       "@type": "FAQPage",
       "@id": `${nodes[0]["@id"]}-faq`,

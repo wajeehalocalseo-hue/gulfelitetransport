@@ -1,4 +1,4 @@
-import Image from "next/image";
+import FullPhoto from "./FullPhoto";
 import { whatsappUrl } from "@/lib/site";
 import { CLASS_PHOTO } from "@/content/saudi/fleet";
 import { CHANGE_NOTE, PAYMENT_NOTE, ROUTE_FARES, VEHICLE_CLASSES, fareFaqs } from "@/content/saudi/fares";
@@ -36,8 +36,8 @@ export default function RouteFares({ page }: { page: PlacePage }) {
             const msg = `Hello, I would like a ${c.name.toLowerCase()} from ${from} to ${to}. Date:  Time:  Passengers:  Bags: `;
             return (
               <li key={c.id} className="flex flex-col overflow-hidden rounded-2xl border border-navy/10 bg-white shadow-sm">
-                <div className="relative aspect-[4/3] bg-navy/5">
-                  <Image src={CLASS_PHOTO[c.id].file} alt={CLASS_PHOTO[c.id].alt} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-navy/5">
+                  <FullPhoto src={CLASS_PHOTO[c.id].file} alt={CLASS_PHOTO[c.id].alt} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-extrabold text-navy">{c.name}</h3>

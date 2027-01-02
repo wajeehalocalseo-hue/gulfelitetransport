@@ -55,8 +55,10 @@ export function galleryFor(i: number): FleetPhoto[] {
   return [SEDANS[i % SEDANS.length], INSIDE[i % INSIDE.length], SUVS[i % SUVS.length], VANS[i % VANS.length]];
 }
 
-/** Pages that show the car gallery: the Makkah city-to-city routes and the airport pages. */
-export const showsFleet = (page: PlacePage) => page.kind === "airport" || (page.kind === "route" && !!page.route && page.route.from === "Makkah" && page.path.includes("/routes/makkah-to-"));
+/** Pages that show the car gallery: the Makkah city-to-city routes, the Dubai to Saudi Arabia routes and the airport pages. */
+export const showsFleet = (page: PlacePage) =>
+  page.kind === "airport" ||
+  (page.kind === "route" && !!page.route && ((page.route.from === "Makkah" && page.path.includes("/routes/makkah-to-")) || (page.route.from === "Dubai" && page.path.includes("/international/dubai-to-"))));
 
 /** A stable number for a page, so each page keeps the same photos from build to build. */
 const seed = (s: string) => [...s].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7);

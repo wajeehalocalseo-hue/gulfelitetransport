@@ -47,7 +47,7 @@ const textLink = "font-bold text-navy underline decoration-accent decoration-2 u
 
 /** Descriptive alt text for the vehicle photos on the home page. The photos are illustrations of each class. */
 const VEHICLE_ALT: Record<string, string> = {
-  Sedan: "Silver Toyota Crown sedan parked at a hotel entrance, one of our cars for city and airport rides",
+  Sedan: "White Toyota Camry sedan, front view, one of our 4-seater cars for city, airport and intercity rides",
   SUV: "Black GMC Yukon SUV, front view, one of our cars for families and long-distance rides",
   "Family van": "Black Hyundai Staria van, front view, one of our vans for families travelling together",
   "Group van": "White Toyota Hiace high-roof van on a road with rocky hills behind, one of our vans for groups",
@@ -352,7 +352,7 @@ export default function Home() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {c.fleet.items.map((v) => (
               <li key={v.name} className={`flex flex-col overflow-hidden ${card} border-t-4 border-t-accent p-6 shadow-sm`}>
-                <HomePhoto name={v.name.toLowerCase().replace(/\s+/g, "-")} alt={VEHICLE_ALT[v.name] ?? `${v.name} for private rides in Saudi Arabia`} width={900} height={506} className="-mx-6 -mt-6 mb-5 aspect-video h-auto w-[calc(100%+3rem)] max-w-none object-cover" sizes="(min-width: 1024px) 33vw, 100vw" fallback={<div aria-hidden="true" className="-mx-6 -mt-6 mb-5 flex aspect-video w-[calc(100%+3rem)] items-center justify-center bg-gradient-to-br from-navy to-navy-2 text-accent"><Icon name="bus" className="h-14 w-14" /></div>} />
+                <HomePhoto name={v.name.toLowerCase().replace(/\s+/g, "-")} alt={VEHICLE_ALT[v.name] ?? `${v.name} for private rides in Saudi Arabia`} width={900} height={675} className="-mx-6 -mt-6 mb-5 aspect-[4/3] h-auto w-[calc(100%+3rem)] max-w-none object-cover" sizes="(min-width: 1024px) 33vw, 100vw" fallback={<div aria-hidden="true" className="-mx-6 -mt-6 mb-5 flex aspect-[4/3] w-[calc(100%+3rem)] items-center justify-center bg-gradient-to-br from-navy to-navy-2 text-accent"><Icon name="bus" className="h-14 w-14" /></div>} />
                 <div className="flex items-baseline justify-between gap-3">
                   <h3 className="font-display text-xl text-navy">{v.name}</h3>
                   <span className="text-sm font-extrabold text-gold">{v.pax} passengers</span>
