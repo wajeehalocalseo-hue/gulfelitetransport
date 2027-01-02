@@ -8,7 +8,7 @@ const orgId = `${site.url}/#organization`;
 const countryId = `${site.url}/#saudi-arabia`;
 const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
-export const homeTitle = "Taxi Service in Saudi Arabia | Gulf Elite Transport Group";
+export const homeTitle = "Gulf Elite Transport Group | Taxi & Freight in Saudi Arabia";
 export const homeDescription =
   "Private taxi service across Saudi Arabia: airport transfers, Umrah rides and city-to-city trips by sedan, SUV or van, plus freight services. Book 24/7.";
 

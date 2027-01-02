@@ -93,6 +93,7 @@ export const briefB: Record<string, ServiceBrief> = {
     ],
     h2: { overview: "What exhibition and trade show logistics covers", includes: "What an exhibition transport request can include", how: "How exhibition transport is timed", coverage: "Exhibition and event logistics across Saudi Arabia", planning: "Details to confirm with the organiser", usecases: "Who uses exhibition logistics", faq: "Exhibition logistics in Saudi Arabia: questions" },
     faqs: [
+      { q: "Can you handle trade show transportation to a venue in Saudi Arabia?", a: "Yes, you can request transport for exhibition stands, display material and equipment to and from venues in Saudi Arabia. Send the venue, the build-up and dismantling dates and the items, and we confirm what can be arranged. Access to the venue follows the organiser's rules." },
       { q: "Do you deliver exhibition materials to venues across Saudi Arabia?", a: "Exhibition transport can be requested for venues in cities across Saudi Arabia. We plan around your dates and the organiser's access rules and confirm what we can support before you commit." },
       { q: "Do you build or install stands?", a: "No. We handle transport and delivery planning. We do not offer stand building or an installation team." },
       { q: "Can you guarantee a delivery slot at the venue?", a: "Delivery windows are set by the organiser and the venue. We plan around the slot you are given and confirm the timing for your job, but we do not guarantee a window in general." },
@@ -143,6 +144,7 @@ export const briefB: Record<string, ServiceBrief> = {
     ],
     h2: { overview: "What last-mile delivery means", includes: "What a final-destination delivery request can include", how: "How last-mile deliveries are planned", coverage: "Delivery to customers across Saudi Arabia", planning: "What to confirm for door-to-door delivery", usecases: "Who uses last-mile delivery", faq: "Last mile delivery in Saudi Arabia: questions" },
     faqs: [
+      { q: "Do you offer last mile delivery in Riyadh?", a: "Last mile delivery in Riyadh and other Saudi cities can be discussed. Send the number of drops, the districts, the type of goods and the schedule, and we confirm what can be arranged." },
       { q: "Do you deliver to customers across Saudi Arabia?", a: "Delivery requests can be made for destinations across Saudi Arabia. We confirm the areas we can support for your volumes and dates before an arrangement starts." },
       { q: "Is last-mile delivery the same as express delivery?", a: "No. Last-mile delivery is the regular final step of an order to the customer. Express delivery is a priority run for a single urgent job." },
       { q: "Do you offer parcel tracking or e-commerce integrations?", a: "We do not claim tracking technology or platform integrations. Tell us what you need to see about each delivery and we confirm what can be supported." },
@@ -193,6 +195,7 @@ export const briefB: Record<string, ServiceBrief> = {
     ],
     h2: { overview: "What warehousing and storage means", includes: "What a business storage request can include", how: "How storage is arranged with transport", coverage: "Storage and onward movement across Saudi Arabia", planning: "What to describe about your goods", usecases: "Who needs warehousing and storage", faq: "Warehousing and storage in Saudi Arabia: questions" },
     faqs: [
+      { q: "Do you provide storage and warehousing services in Saudi Arabia?", a: "Storage requests are assessed case by case. Tell us the goods, the volume, the city and how long you need storage, and we confirm what can be arranged. This page does not list warehouse locations or capacity." },
       { q: "Do you provide storage across Saudi Arabia?", a: "Storage requests can be made for locations across Saudi Arabia. We confirm what we can support for your goods, period and region before an arrangement is made." },
       { q: "Where are your warehouses?", a: "We do not publish warehouse addresses. Tell us the region and the goods and we confirm what can be arranged." },
       { q: "Can you store goods short-term or long-term?", a: "Both can be asked about. State the period, the volume and how often goods move in and out, and we assess the request." },
@@ -218,6 +221,7 @@ export const briefB: Record<string, ServiceBrief> = {
     ],
     h2: { overview: "What spare parts and automotive logistics covers", includes: "What an auto parts transport request can include", how: "How parts runs are planned", coverage: "Parts and supplies across Saudi Arabia", planning: "What to confirm for a parts delivery", usecases: "Who uses automotive logistics", faq: "Automotive spare parts logistics in Saudi Arabia: questions" },
     faqs: [
+      { q: "What is auto parts logistics?", a: "Auto parts logistics is the movement of spare parts and components from suppliers, warehouses and distributors to workshops, dealers and retailers. Gulf Elite Transport Group takes requests to move auto parts within Saudi Arabia: send the parts, the pickup and delivery points and the timing." },
       { q: "Do you deliver spare parts across Saudi Arabia?", a: "Parts transport can be requested between cities across Saudi Arabia. Each request is assessed for its route, volume and timing, and we confirm what we can support before you commit." },
       { q: "Can you collect a single urgent part?", a: "Yes, a single urgent part can be requested as an express job. Send the pickup, the delivery place and the time it is needed, and we confirm whether it can be done." },
       { q: "Do you work with vehicle manufacturers or dealers?", a: "We do not claim OEM partnerships or a dealership network. We plan transport for the parts and businesses that ask us, and say clearly what we can support." },
